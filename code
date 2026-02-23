@@ -1,0 +1,30 @@
+`timescale 1ns / 1ps
+
+module SJRL(
+    input [7:0] A,          // 8-bit Input Operand A
+    input [7:0] B,          // 8-bit Input Operand B
+    input [2:0] Sel,        // 3-bit Selection Input (to choose between 6 functions)
+    output reg [15:0] Result // 16-bit Output (wider to hold Multiplication result)
+    );
+
+    // Define constants for the 6 functions for readability
+    parameter ADD = 3'b000;
+    parameter SUB = 3'b001;
+    parameter MUL = 3'b010;
+    parameter AND = 3'b011;
+    parameter OR  = 3'b100;
+    parameter XOR = 3'b101;
+
+    always @(*) begin
+        case(Sel)
+            ADD: Result = A + B;       // 1. Addition
+            SUB: Result = A - B;       // 2. Subtraction
+            MUL: Result = A * B;       // 3. Multiplication
+            AND: Result = A & B;       // 4. Bitwise AND
+            OR : Result = A | B;       // 5. Bitwise OR
+            XOR: Result = A ^ B;       // 6. Bitwise XOR
+            default: Result = 16'b0;   // Default case (safety)
+        endcase
+    end
+
+endmodule
