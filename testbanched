@@ -1,0 +1,64 @@
+`timescale 1ns / 1ps
+
+module SJRL_tb;
+
+    // Inputs
+    reg [7:0] A;
+    reg [7:0] B;
+    reg [2:0] Sel;
+
+    // Outputs
+    wire [15:0] Result;
+
+    // Instantiate the Unit Under Test (UUT)
+    // Note: The module name matches your team initials 'SJRL'
+    SJRL uut (
+        .A(A), 
+        .B(B), 
+        .Sel(Sel), 
+        .Result(Result)
+    );
+
+    initial begin
+        // Initialize Inputs
+        A = 0;
+        B = 0;
+        Sel = 0;
+
+        // Wait 100 ns for global reset to finish
+        #100;
+        
+        // --- Test 1: Addition (A + B) ---
+        A = 8'd10; B = 8'd20; Sel = 3'b000;
+        #10; // Wait 10ns
+        $display("ADD: %d + %d = %d", A, B, Result);
+
+        // --- Test 2: Subtraction (A - B) ---
+        A = 8'd50; B = 8'd20; Sel = 3'b001;
+        #10;
+        $display("SUB: %d - %d = %d", A, B, Result);
+
+        // --- Test 3: Multiplication (A * B) ---
+        A = 8'd5; B = 8'd4; Sel = 3'b010;
+        #10;
+        $display("MUL: %d * %d = %d", A, B, Result);
+
+        // --- Test 4: AND (A & B) ---
+        A = 8'b1100; B = 8'b1010; Sel = 3'b011;
+        #10;
+        $display("AND: %b & %b = %b", A, B, Result);
+
+        // --- Test 5: OR (A | B) ---
+        A = 8'b1100; B = 8'b1010; Sel = 3'b100;
+        #10;
+        $display("OR : %b | %b = %b", A, B, Result);
+
+        // --- Test 6: XOR (A ^ B) ---
+        A = 8'b1100; B = 8'b1010; Sel = 3'b101;
+        #10;
+        $display("XOR: %b ^ %b = %b", A, B, Result);
+
+        $finish;
+    end
+      
+endmodule
